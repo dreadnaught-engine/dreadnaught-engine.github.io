@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Weeknotes - Drawing, piano, and Design Lock"
+title: "Devlog #5 — Drawing, Piano, and Design Lock"
 author: "JACK"
 date: 2026-12-25
 tags: [weeknotes, drawing, piano, rust]
@@ -17,5 +17,17 @@ Piano is Playground Sessions plus sharps and flats. Some nights the reading wand
 Engine-wise, the public phase is still Design Lock. The direction is a custom Rust engine, a strict data-oriented ECS, and Rapier behind an adapter. Code waits until the reading is real. Unannounced rooms stay [REDACTED].
 
 Next week's job is the same shape as this one: more drawing reps, more piano, more honest notes. Sunday journals from here on.
+
+Merry Christmas. I hope you get a quiet hour for whatever you're making.
+
+<figure class="post-figure">
+  <img
+    src="https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/devlog/2026-12-25-santa-naughty-list.webp"
+    alt="Worn-out Santa at 3 AM writing ChatGPT, Claude, Gemini, Grok, DeepSeek, and Llama onto the Naughty List."
+    width="1280"
+    height="720"
+    loading="lazy"
+  >
+</figure>
 
 - JACK
