@@ -22,8 +22,8 @@ Merry Christmas. I hope you get a quiet hour for whatever you're making.
 
 <figure class="post-figure">
   <img
-    src="https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/devlog/2026-12-25-santa-naughty-list.webp"
-    alt="Worn-out Santa at 3 AM writing ChatGPT, Claude, Gemini, Grok, DeepSeek, and Llama onto the Naughty List."
+    src="https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/devlog/2026-12-25-santa-jolly-naughty-list.webp"
+    alt="Jolly, beaming Santa at 3 AM happily writing ChatGPT, Claude, Gemini, Grok, DeepSeek, and Llama onto the Naughty List."
     width="1280"
     height="720"
     loading="lazy"
