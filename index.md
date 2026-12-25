@@ -38,6 +38,13 @@ title: Home
       <p style="margin: 16px 0 0;"><span class="read-btn">Enter the tree →</span></p>
     </div>
     <svg class="mini-tree" viewBox="-16 -21 248 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="mini-tree-inner-glow" gradientUnits="userSpaceOnUse" cx="110" cy="110" r="64">
+          <stop offset="0%" stop-color="#f4e6c8" stop-opacity="0.16"></stop>
+          <stop offset="100%" stop-color="#f4e6c8" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+      <circle class="mini-glow" cx="110" cy="110" r="64" fill="url(#mini-tree-inner-glow)"></circle>
       <line class="mini-edge" x1="110" y1="88" x2="110" y2="67"></line>
       <line class="mini-edge" x1="92" y1="120" x2="73" y2="131"></line>
       <line class="mini-edge" x1="128" y1="120" x2="147" y2="131"></line>
