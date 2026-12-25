@@ -1,10 +1,13 @@
-title: Dreadnaught Engine Devlog
-description: Building a custom C++23 Data-Oriented game engine.
-theme: jekyll-theme-hacker
-paginate: 10
+title: Dreadnaught Devlog
+description: A personal workshop journal for a custom Rust game engine, currently in Design Lock.
+paginate: 8
 paginate_path: "/devlog/page:num/"
+permalink: /devlog/:year/:month/:day/:title/
+timezone: America/Los_Angeles
 plugins:
   - jekyll-paginate
-collections:
-  notes:
-    output: true
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

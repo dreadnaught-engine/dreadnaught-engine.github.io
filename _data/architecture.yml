@@ -1,0 +1,30 @@
+intro: >
+  Dreadnaught is a custom Rust game engine in Design Lock. These are the public
+  rules of the workshop, not a leaked design bible.
+
+pillars:
+  - id: rust
+    title: Custom Rust engine
+    body: The engine is being designed as a custom Rust codebase. Design Lock comes first. Implementation follows reading literacy, not hype.
+
+  - id: ecs
+    title: Strict data-oriented ECS
+    body: Game state is plain data. Systems walk arrays. The public promise is a strict data-oriented ECS, not a pile of clever objects.
+
+  - id: rapier
+    title: Rapier behind an adapter
+    body: Physics is Rapier, wrapped so the rest of the engine never has to speak Rapier directly.
+
+  - id: redacted
+    title: Unannounced subsystems stay redacted
+    body: Anything not ready for a public name lives under a playful [REDACTED] codename. Curiosity is welcome. Spoilers are not.
+
+  - id: honesty
+    title: Honest status
+    body: No fake live metrics, no pretend version badges, no costume of a finished studio. The pulse bar reads from one YAML file.
+
+rules:
+  - Design Lock before engine code.
+  - Public pages talk craft, phase, and learning reps.
+  - Weekly Sunday notes stay spoiler-free.
+  - If a subsystem is unannounced, it keeps its [REDACTED] name.

@@ -1,0 +1,115 @@
+---
+layout: default
+title: Engine Specs
+permalink: /engine/
+---
+
+<section class="hero-card">
+  <h1 class="page-title">Engine Specs</h1>
+  <p class="lede">{{ site.data.status.engine_one_liner }} Currently in {{ site.data.status.phase }}. Unannounced rooms keep their [REDACTED] names.</p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Engine Specs">
+  <button class="tab-btn" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="true">Roadmap</button>
+  <button class="tab-btn" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false">Systems</button>
+  <button class="tab-btn" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="false">Architecture</button>
+  <button class="tab-btn" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false">Status</button>
+</div>
+
+<section class="engine-panel" role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap">
+  <h2>Roadmap</h2>
+  <p class="page-intro">A short path from Design Lock to the first honest engine bones. Later rooms stay unnamed.</p>
+  {% for part in site.data.roadmap %}
+    <h3>{{ part.title }}</h3>
+    {% for item in part.items %}
+      <article class="roadmap-item">
+        <span class="badge">{{ item.status }}</span>
+        <h4>{{ item.id }} · {{ item.name }}</h4>
+        <p>{{ item.desc }}</p>
+        {% if item.link != "" %}
+          <a class="read-btn" href="{{ item.link | relative_url }}">Read →</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  {% endfor %}
+</section>
+
+<section class="engine-panel" role="tabpanel" id="panel-systems" aria-labelledby="tab-systems" hidden>
+  <h2>Systems</h2>
+  <p class="page-intro">Public systems stay lean. If a room is unannounced, the card says so.</p>
+  {% for sys in site.data.systems %}
+    <article class="system-card" id="{{ sys.id }}">
+      <span class="badge">{{ sys.status }}</span>
+      <h3>{{ sys.name }}</h3>
+      <p>{{ sys.desc }}</p>
+      <ul>
+        {% for feature in sys.features %}
+          <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+      <p class="meta">{{ sys.notes }}</p>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="engine-panel" role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture" hidden>
+  <h2>Architecture</h2>
+  <p class="page-intro">{{ site.data.architecture.intro }}</p>
+  {% for pillar in site.data.architecture.pillars %}
+    <article class="pillar" id="{{ pillar.id }}">
+      <h3>{{ pillar.title }}</h3>
+      <p>{{ pillar.body }}</p>
+    </article>
+  {% endfor %}
+  <h3>Workshop rules</h3>
+  <ul>
+    {% for rule in site.data.architecture.rules %}
+      <li>{{ rule }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="engine-panel" role="tabpanel" id="panel-status" aria-labelledby="tab-status" hidden>
+  <h2>Status</h2>
+  <article class="system-card">
+    <span class="badge">{{ site.data.status.phase }}</span>
+    <h3>{{ site.data.status.phase_line }}</h3>
+    <p><strong>This week's focus:</strong> {{ site.data.status.weekly_focus }}</p>
+    <p class="meta">Last updated {{ site.data.status.last_updated }}</p>
+    <p>{{ site.data.status.engine_one_liner }}</p>
+    <p>No live telemetry. No pretend build numbers. When the phase changes, this page changes with <code>_data/status.yml</code>.</p>
+  </article>
+</section>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+    var panels = {
+      roadmap: document.getElementById("panel-roadmap"),
+      systems: document.getElementById("panel-systems"),
+      architecture: document.getElementById("panel-architecture"),
+      status: document.getElementById("panel-status")
+    };
+
+    function show(name) {
+      if (!panels[name]) name = "roadmap";
+      tabs.forEach(function (tab) {
+        var on = tab.id === "tab-" + name;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Object.keys(panels).forEach(function (key) {
+        panels[key].hidden = key !== name;
+      });
+      if (history.replaceState) history.replaceState(null, "", "#" + name);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        show(tab.id.replace("tab-", ""));
+      });
+    });
+
+    var hash = (location.hash || "#roadmap").replace("#", "");
+    show(hash);
+  })();
+</script>

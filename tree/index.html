@@ -1,0 +1,133 @@
+---
+layout: default
+title: Stat Tree
+permalink: /tree/
+---
+
+<section class="hero-card">
+  <h1 class="page-title">Stat Tree</h1>
+  <p class="lede">Inner Self holds the mission. PHYS, MIND, and SOUL hold the real reps. Click, tap, or tab to a node and the notes open beside the tree.</p>
+</section>
+
+<section class="section tree-layout">
+  <div class="tree-stage">
+    <svg class="stat-tree" viewBox="0 0 800 560" role="img" aria-labelledby="tree-title tree-desc">
+      <title id="tree-title">Dreadnaught Stat Tree</title>
+      <desc id="tree-desc">Interactive skill tree with Inner Self at the center and PHYS, MIND, and SOUL branches.</desc>
+
+      <path class="tree-edge" d="M400 280 C 280 280, 220 200, 180 150"></path>
+      <path class="tree-edge" d="M400 280 C 400 200, 400 150, 400 110"></path>
+      <path class="tree-edge" d="M400 280 C 520 280, 580 200, 620 150"></path>
+      <path class="tree-edge" d="M180 150 C 120 170, 100 230, 110 290"></path>
+      <path class="tree-edge" d="M180 150 C 230 190, 250 250, 240 310"></path>
+      <path class="tree-edge" d="M400 110 C 330 140, 300 200, 310 270"></path>
+      <path class="tree-edge" d="M400 110 C 470 140, 500 200, 490 270"></path>
+      <path class="tree-edge" d="M620 150 C 680 190, 700 250, 690 320"></path>
+
+      <g class="tree-node" tabindex="0" role="button" data-node="inner-self" aria-label="Inner Self">
+        <circle cx="400" cy="280" r="52" fill="#2a2418"></circle>
+        <text x="400" y="274">Inner</text>
+        <text x="400" y="296">Self</text>
+      </g>
+
+      <g class="tree-node" tabindex="0" role="button" data-node="phys" aria-label="PHYS">
+        <circle cx="180" cy="150" r="40" fill="#5a341c"></circle>
+        <text x="180" y="156">PHYS</text>
+      </g>
+      <g class="tree-node" tabindex="0" role="button" data-node="mind" aria-label="MIND">
+        <circle cx="400" cy="110" r="40" fill="#16384a"></circle>
+        <text x="400" y="116">MIND</text>
+      </g>
+      <g class="tree-node" tabindex="0" role="button" data-node="soul" aria-label="SOUL">
+        <circle cx="620" cy="150" r="40" fill="#3d2450"></circle>
+        <text x="620" y="156">SOUL</text>
+      </g>
+
+      {% for branch in site.data.skills.branches %}
+        {% for skill in branch.skills %}
+          {% if skill.id == "drawing" %}
+            {% assign cx = 100 %}{% assign cy = 320 %}
+          {% elsif skill.id == "physical-discipline" %}
+            {% assign cx = 230 %}{% assign cy = 370 %}
+          {% elsif skill.id == "rust-systems" %}
+            {% assign cx = 330 %}{% assign cy = 330 %}
+          {% elsif skill.id == "writing" %}
+            {% assign cx = 500 %}{% assign cy = 330 %}
+          {% else %}
+            {% assign cx = 700 %}{% assign cy = 360 %}
+          {% endif %}
+          <g class="tree-node" tabindex="0" role="button" data-node="{{ skill.id }}" aria-label="{{ skill.name }}">
+            <circle cx="{{ cx }}" cy="{{ cy }}" r="38" fill="#1a2238"></circle>
+            <text x="{{ cx }}" y="{{ cy | plus: 6 }}">{{ skill.name | split: " " | first }}</text>
+          </g>
+        {% endfor %}
+      {% endfor %}
+    </svg>
+    <div class="node-chips" aria-label="Stat Tree nodes">
+      <button type="button" class="node-chip" data-node="inner-self">Inner Self</button>
+      <button type="button" class="node-chip" data-node="phys">PHYS</button>
+      <button type="button" class="node-chip" data-node="mind">MIND</button>
+      <button type="button" class="node-chip" data-node="soul">SOUL</button>
+      {% for branch in site.data.skills.branches %}
+        {% for skill in branch.skills %}
+          <button type="button" class="node-chip" data-node="{{ skill.id }}">{{ skill.name }}</button>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="detail-panel" id="node-detail" aria-live="polite">
+    <p class="meta">Select a node</p>
+    <h2>Inner Self</h2>
+    <p>The mission lives here. Choose any circle to read it.</p>
+  </aside>
+</section>
+
+<section class="skill-fallback">
+  <h2 class="page-title" style="font-size: 1.4rem;">All nodes, as a list</h2>
+  <details open>
+    <summary><strong>Inner Self</strong></summary>
+    <p>{{ site.data.skills.inner_self.summary }}</p>
+  </details>
+  {% for branch in site.data.skills.branches %}
+    <details>
+      <summary><strong>{{ branch.name }}</strong> — {{ branch.summary }}</summary>
+      <ul>
+        {% for skill in branch.skills %}
+          <li><strong>{{ skill.name }}</strong>: {{ skill.reps }} {{ skill.unit }}. {{ skill.notes }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</section>
+
+<script type="application/json" id="skills-data">
+{
+  "inner-self": {
+    "name": {{ site.data.skills.inner_self.name | jsonify }},
+    "kicker": {{ site.data.skills.inner_self.kicker | jsonify }},
+    "summary": {{ site.data.skills.inner_self.summary | jsonify }},
+    "mission": {{ site.data.skills.inner_self.mission | jsonify }},
+    "mission2": {{ site.data.skills.inner_self.mission_2 | jsonify }},
+    "northStar": {{ site.data.skills.inner_self.north_star | jsonify }},
+    "milestones": {{ site.data.skills.inner_self.milestones | jsonify }}
+  },
+  {% for branch in site.data.skills.branches %}
+  {{ branch.id | jsonify }}: {
+    "name": {{ branch.name | jsonify }},
+    "kicker": {{ branch.kicker | jsonify }},
+    "summary": {{ branch.summary | jsonify }}
+  },
+  {% for skill in branch.skills %}
+  {{ skill.id | jsonify }}: {
+    "name": {{ skill.name | jsonify }},
+    "kicker": {{ branch.name | jsonify }},
+    "reps": {{ skill.reps | jsonify }},
+    "unit": {{ skill.unit | jsonify }},
+    "notes": {{ skill.notes | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+}
+</script>
+<script src="{{ '/assets/js/stat-tree.js' | relative_url }}"></script>
