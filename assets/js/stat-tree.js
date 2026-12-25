@@ -373,6 +373,18 @@
       html += "<p><strong>Reps:</strong> " + escapeHtml(node.reps) + " " + escapeHtml(node.unit || "") + "</p>";
     }
     if (node.notes) html += "<p>" + escapeHtml(node.notes) + "</p>";
+    if (node.sketchbook) {
+      var book = node.sketchbook;
+      html += '<div class="sketch-preview">';
+      html += '<a class="sketch-preview-thumb" href="' + escapeHtml(book.href) + '">';
+      html += '<img src="' + escapeHtml(book.latestImage) + '" alt="' + escapeHtml(book.latestAlt || "Latest drawing study") + '" width="' + escapeHtml(book.width || 1131) + '" height="' + escapeHtml(book.height || 1600) + '" loading="lazy">';
+      html += "</a>";
+      html += '<div class="sketch-preview-copy">';
+      html += '<p class="meta">' + escapeHtml(book.countLabel || (book.count + " studies")) + "</p>";
+      if (book.latestTitle) html += "<p>" + escapeHtml(book.latestTitle) + "</p>";
+      html += '<a class="read-btn" href="' + escapeHtml(book.href) + '">Open Sketchbook →</a>';
+      html += "</div></div>";
+    }
 
     panel.innerHTML = html;
 
