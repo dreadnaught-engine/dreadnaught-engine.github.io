@@ -1,0 +1,92 @@
+# Weekly Sunday PRs: bump reps, rewrite notes, leave ids stable.
+# Keep this file publicly safe. No unannounced game lore.
+
+inner_self:
+  id: inner-self
+  name: Inner Self
+  kicker: Mission
+  summary: Why this workshop exists, and the north star I keep coming back to.
+  mission: >
+    You can call me JACK. I'm learning how to make games by building Dreadnaught,
+    a custom engine and a game I actually want to play. This started as a hobby.
+    Every kid who grew up on games daydreamed about making one, and that daydream
+    never really left. I still love what other developers ship. I just never had
+    the time, or the nerve, to try making one of my own.
+  mission_2: >
+    Then the tools got good enough that trying stopped feeling impossible. I'm
+    using help where it helps, and I'm still learning the craft myself — the
+    logic, the structure, the taste. This is a personal project. I'm going in
+    assuming nobody else will pick it up. If they do, great. If not, that's fine.
+    If I built a furniture set as a hobby, I wouldn't be upset that strangers
+    didn't sit in the chairs. I built the set for me.
+  north_star: >
+    Show up, make honest reps, and keep the workshop warm. Design Lock first.
+    Engine code later. No fake telemetry, no borrowed AAA costume.
+  milestones:
+    - date: "2026-06"
+      label: Opened the public workshop journal
+    - date: "2026-06"
+      label: Chose Design Lock before writing engine code
+    - date: "2026-12"
+      label: Restarted public progress notes and daily craft reps
+    - date: "2026-12"
+      label: Learning tracks spinning up — drawing, piano, writing, Rust reading
+
+branches:
+  - id: phys
+    name: PHYS
+    kicker: Body & hand
+    color: "#f0a36b"
+    summary: The physical side of the craft — hands, posture, and showing up in the body.
+    skills:
+      - id: drawing
+        name: Drawing
+        reps: 3
+        unit: sessions
+        notes: >
+          Day-two drawings went sideways, then a later session finally felt like
+          progress. About thirty minutes on the 24th, with more practice after.
+          Still clumsy. Still counting.
+      - id: physical-discipline
+        name: Physical Discipline
+        reps: 0
+        unit: logged sessions
+        notes: >
+          The pillar is on the tree so it doesn't get forgotten. No public reps
+          logged yet. Starting line, not a scoreboard.
+
+  - id: mind
+    name: MIND
+    kicker: Systems & sentences
+    color: "#7ad7ff"
+    summary: How I think — Rust reading, systems craft, and writing that a stranger can follow.
+    skills:
+      - id: rust-systems
+        name: Rust & Systems Craft
+        reps: 1
+        unit: reading blocks
+        notes: >
+          Design Lock. Engine code has not started. About an hour of tech reading
+          on the 24th. Goal is reading-level Rust before implementation, not a
+          fake progress bar.
+      - id: writing
+        name: Writing
+        reps: 1
+        unit: public journals
+        notes: >
+          The Devlog is the writing gym. Clear sentences, honest weeks, zero
+          spoilers. Sunday notes are the habit I'm building.
+
+  - id: soul
+    name: SOUL
+    kicker: Music & warmth
+    color: "#e39bff"
+    summary: The part that keeps the workshop human — piano, melody, and a little play.
+    skills:
+      - id: piano
+        name: Piano
+        reps: 4
+        unit: practice sits
+        notes: >
+          Playground Sessions, plus sharps and flats. About an hour on the 23rd
+          and thirty minutes on the 24th. Left hand still negotiates. That's fine.

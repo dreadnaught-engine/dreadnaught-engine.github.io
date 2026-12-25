@@ -1,27 +1,59 @@
-- title: "Part 1: Core Memory & Mathematics (The Bedrock)"
+- title: "Now — Design Lock"
   items:
     - id: "1.1"
-      name: "Tiered Epoch Allocators"
-      status: "complete" # Options: pending, complete, blocked
-      desc: "Architecture: Implement hierarchical arena allocators (Persistent -> Instance -> Procedural Phase). Goal: Guarantee zero fragmentation upon portal exit."
-      link: "/devlog/2026-06-25-memory-allocators" # Link to a blog post when you write one!
-      
-    - id: "1.2"
-      name: "Strict Container Wrappers"
-      status: "pending"
-      desc: "Architecture: Implement EASTL-style arrays and buffers that strictly require an explicit allocator context upon initialization."
-      link: ""
-      
-    - id: "1.3"
-      name: "Math Foundation & SIMD Aliasing"
-      status: "blocked"
-      desc: "Architecture: Discard GLM. Natively alias core engine math directly to Jolt Physics SIMD types (e.g., Vector3 = JPH::Vec3) to guarantee zero-cost memory copying."
-      link: ""
+      name: "Hold Design Lock"
+      status: "in-progress"
+      desc: "Finish the paper architecture before engine code. The current public phase is Design Lock, not a fake version number."
+      link: "/engine/#status"
 
-- title: "Part 2: Entity Component System (ECS)"
+    - id: "1.2"
+      name: "Rust reading literacy"
+      status: "in-progress"
+      desc: "Learn to read and audit Rust well enough to direct the custom engine. Implementation waits until the reading holds."
+      link: "/tree/"
+
+    - id: "1.3"
+      name: "Weekly Sunday journal"
+      status: "in-progress"
+      desc: "Distill the week into a public Devlog with craft notes and zero game spoilers."
+      link: "/devlog/"
+
+- title: "Next — First Engine Bones"
   items:
     - id: "2.1"
-      name: "The Bounded Registry"
+      name: "Custom Rust engine skeleton"
       status: "pending"
-      desc: "Architecture: A strictly array-based ECS. Zero pointer-chasing."
+      desc: "A small, honest Rust workspace. No borrowed AAA costume, no pretend telemetry."
+      link: ""
+
+    - id: "2.2"
+      name: "Strict data-oriented ECS"
+      status: "pending"
+      desc: "Lock the ECS shape, then implement it in Rust with plain data and clear ownership."
+      link: ""
+
+    - id: "2.3"
+      name: "Rapier behind an adapter"
+      status: "pending"
+      desc: "Bring physics in through an adapter so the engine keeps its own types and boundaries."
+      link: ""
+
+- title: "Later — Unannounced Rooms"
+  items:
+    - id: "3.1"
+      name: "[REDACTED] Lantern"
+      status: "pending"
+      desc: "Presentation work stays unnamed in public until it is real."
+      link: ""
+
+    - id: "3.2"
+      name: "[REDACTED] Choir"
+      status: "pending"
+      desc: "Audio work stays unnamed in public until it is real."
+      link: ""
+
+    - id: "3.3"
+      name: "[REDACTED] Tether"
+      status: "pending"
+      desc: "Connected-play work stays unnamed in public until it is real."
       link: ""

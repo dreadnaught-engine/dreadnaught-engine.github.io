@@ -1,34 +1,9 @@
-version: "v0.0.1-pre-alpha"
-last_updated: "2026-06-23"
-
-sprint_focus:
-  - "Implementing Tiered Epoch Allocators (Persistent -> Instance -> Procedural)"
-  - "Bypassing standard library containers to enforce zero hidden allocations"
-
-blockers:
-  - "Unaligned memory access into 128-bit CPU registers for Jolt SIMD math is throwing fatal hardware faults"
-
-telemetry:
-  - metric: "Server Simulation Tick"
-    target: "16.6"
-    actual: "2.1"
-    unit: "ms"
-    state: "optimal" # Options: optimal, warning, critical
-
-  - metric: "Procedural Phase Memory"
-    target: "2000"
-    actual: "450"
-    unit: "MB"
-    state: "optimal"
-
-  - metric: "Entity Capacity Tested"
-    target: "100000"
-    actual: "10000"
-    unit: "count"
-    state: "warning"
-
-  - metric: "Network Bandwidth / Client"
-    target: "128"
-    actual: "256"
-    unit: "kbps"
-    state: "critical"
+phase: Design Lock
+phase_line: "Phase: Design Lock"
+weekly_focus: Drawing reps, piano practice, and Rust reading literacy
+last_updated: "2026-12-25"
+welcome: >
+  Hey, I'm JACK. This is the workshop journal for Dreadnaught, a custom Rust
+  game engine still in Design Lock. Pull up a chair — the weekly notes live
+  in the Devlog, and the long why lives in Inner Self.
+engine_one_liner: Custom Rust engine. Strict data-oriented ECS. Rapier physics behind an adapter.
