@@ -37,7 +37,7 @@ title: Home
       <p class="lede">Tap a node to read the mission, the craft reps, and the notes. Weekly updates live in one YAML file, not a pile of fake dates.</p>
       <p style="margin: 16px 0 0;"><span class="read-btn">Enter the tree →</span></p>
     </div>
-    <svg class="mini-tree" viewBox="0 0 220 220" aria-hidden="true">
+    <svg class="mini-tree" viewBox="-16 -21 248 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <line class="mini-edge" x1="110" y1="88" x2="110" y2="67"></line>
       <line class="mini-edge" x1="92" y1="120" x2="73" y2="131"></line>
       <line class="mini-edge" x1="128" y1="120" x2="147" y2="131"></line>
@@ -46,20 +46,20 @@ title: Home
       <line class="mini-edge" x1="50" y1="148" x2="45" y2="158"></line>
       <line class="mini-edge" x1="45" y1="140" x2="36" y2="141"></line>
       <line class="mini-edge" x1="172" y1="146" x2="181" y2="151"></line>
-      <circle class="mini-skill" cx="96" cy="23" r="8"></circle>
-      <circle class="mini-skill" cx="124" cy="23" r="8"></circle>
-      <circle class="mini-skill" cx="41" cy="165" r="8"></circle>
-      <circle class="mini-skill" cx="28" cy="142" r="8"></circle>
-      <circle class="mini-skill" cx="188" cy="155" r="8"></circle>
-      <circle class="mini-mind" cx="110" cy="52" r="15"></circle>
-      <circle class="mini-phys" cx="60" cy="139" r="15"></circle>
-      <circle class="mini-soul" cx="160" cy="139" r="15"></circle>
-      <circle class="mini-inner" cx="110" cy="110" r="22"></circle>
-      <text x="110" y="107" font-size="8">Inner</text>
-      <text x="110" y="117" font-size="8">Self</text>
-      <text x="110" y="55" font-size="8">MIND</text>
-      <text x="60" y="142" font-size="8">PHYS</text>
-      <text x="160" y="142" font-size="8">SOUL</text>
+      <circle class="mini-skill mini-skill-mind" cx="96" cy="23" r="8" fill="#191e30" stroke="#58b7c6"></circle>
+      <circle class="mini-skill mini-skill-mind" cx="124" cy="23" r="8" fill="#191e30" stroke="#58b7c6"></circle>
+      <circle class="mini-skill mini-skill-phys" cx="41" cy="165" r="8" fill="#191e30" stroke="#f0a36b"></circle>
+      <circle class="mini-skill mini-skill-phys" cx="28" cy="142" r="8" fill="#191e30" stroke="#f0a36b"></circle>
+      <circle class="mini-skill mini-skill-soul" cx="188" cy="155" r="8" fill="#191e30" stroke="#b388eb"></circle>
+      <circle class="mini-mind" cx="110" cy="52" r="15" fill="#182936" stroke="#58b7c6"></circle>
+      <circle class="mini-phys" cx="60" cy="139" r="15" fill="#2a221c" stroke="#f0a36b"></circle>
+      <circle class="mini-soul" cx="160" cy="139" r="15" fill="#271d35" stroke="#b388eb"></circle>
+      <circle class="mini-inner" cx="110" cy="110" r="22" fill="#191e30" stroke="#e6c27a"></circle>
+      <text x="110" y="107" font-size="8" fill="#f5f1e8">Inner</text>
+      <text x="110" y="117" font-size="8" fill="#f5f1e8">Self</text>
+      <text x="110" y="55" font-size="8" fill="#f5f1e8">MIND</text>
+      <text x="60" y="142" font-size="8" fill="#f5f1e8">PHYS</text>
+      <text x="160" y="142" font-size="8" fill="#f5f1e8">SOUL</text>
     </svg>
   </a>
 </section>

@@ -33,11 +33,21 @@
     soul: 30
   };
 
-  var BRANCH_FILL = {
-    mind: "#16384a",
-    phys: "#5a341c",
-    soul: "#3d2450"
+  var VIEW_PAD = 36;
+  var NODE_FILL = {
+    inner: "#191e30",
+    skill: "#191e30",
+    mind: "#182936",
+    phys: "#2a221c",
+    soul: "#271d35"
   };
+  var NODE_STROKE = {
+    inner: "#e6c27a",
+    mind: "#58b7c6",
+    phys: "#f0a36b",
+    soul: "#b388eb"
+  };
+  var NODE_TEXT = "#f5f1e8";
 
   function escapeHtml(value) {
     return String(value)
@@ -134,7 +144,8 @@
     var text = el("text", {
       x: "0",
       y: "0",
-      class: className || ""
+      class: className || "",
+      fill: NODE_TEXT
     });
     var lineHeight = lines.length > 1 ? 15 : 0;
     var start = yBase - ((lines.length - 1) * lineHeight) / 2;
@@ -150,8 +161,10 @@
   }
 
   function makeNode(opts) {
+    var groupClass = "tree-node tree-node-" + opts.kind;
+    if (opts.branch) groupClass += " tree-node-" + opts.branch;
     var group = el("g", {
-      class: "tree-node tree-node-" + opts.kind,
+      class: groupClass,
       tabindex: "0",
       role: "button",
       "data-node": opts.id,
@@ -170,7 +183,9 @@
       cx: "0",
       cy: "0",
       r: String(opts.r),
-      fill: opts.fill
+      fill: opts.fill,
+      stroke: opts.stroke,
+      "stroke-width": "2.2"
     }));
     addLabel(group, opts.lines, opts.kind === "skill" ? 4 : 5, "node-label node-label-" + opts.kind);
     return group;
@@ -207,7 +222,8 @@
         id: branch.id,
         name: branch.name,
         color: branch.color,
-        fill: BRANCH_FILL[branch.id] || "#1a2238",
+        fill: NODE_FILL[branch.id] || NODE_FILL.skill,
+        stroke: NODE_STROKE[branch.id] || NODE_STROKE.inner,
         angle: angle,
         x: origin.x,
         y: origin.y,
@@ -217,6 +233,36 @@
     });
 
     return placed;
+  }
+
+  function collectNodes(branches) {
+    var nodes = [{ x: CX, y: CY, r: INNER_R }];
+    branches.forEach(function (branch) {
+      nodes.push({ x: branch.x, y: branch.y, r: branch.r });
+      branch.skills.forEach(function (skill) {
+        nodes.push({ x: skill.x, y: skill.y, r: skill.r });
+      });
+    });
+    return nodes;
+  }
+
+  function applyCenteredViewBox(nodes) {
+    var minX = Infinity;
+    var maxX = -Infinity;
+    var minY = Infinity;
+    var maxY = -Infinity;
+    nodes.forEach(function (node) {
+      minX = Math.min(minX, node.x - node.r);
+      maxX = Math.max(maxX, node.x + node.r);
+      minY = Math.min(minY, node.y - node.r);
+      maxY = Math.max(maxY, node.y + node.r);
+    });
+    var viewX = minX - VIEW_PAD;
+    var viewY = minY - VIEW_PAD;
+    var viewW = (maxX - minX) + 2 * VIEW_PAD;
+    var viewH = (maxY - minY) + 2 * VIEW_PAD;
+    svg.setAttribute("viewBox", viewX + " " + viewY + " " + viewW + " " + viewH);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   }
 
   function renderTree() {
@@ -231,6 +277,7 @@
     svg.appendChild(desc);
 
     var branches = layoutTree();
+    applyCenteredViewBox(collectNodes(branches));
     var edges = el("g", { class: "tree-edges", "aria-hidden": "true" });
     var nodes = el("g", { class: "tree-nodes" });
 
@@ -263,7 +310,8 @@
       x: CX,
       y: CY,
       r: INNER_R,
-      fill: "#2a2418",
+      fill: NODE_FILL.inner,
+      stroke: NODE_STROKE.inner,
       lines: wrapLabel(innerName, 12)
     }));
 
@@ -276,6 +324,8 @@
         y: branch.y,
         r: branch.r,
         fill: branch.fill,
+        stroke: branch.stroke,
+        branch: branch.id,
         lines: [branch.name]
       }));
       branch.skills.forEach(function (skill) {
@@ -286,7 +336,9 @@
           x: skill.x,
           y: skill.y,
           r: skill.r,
-          fill: "#1a2238",
+          fill: NODE_FILL.skill,
+          stroke: branch.stroke,
+          branch: branch.id,
           lines: wrapLabel(skill.name, 11)
         }));
       });
