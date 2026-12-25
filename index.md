@@ -37,11 +37,29 @@ title: Home
       <p class="lede">Tap a node to read the mission, the craft reps, and the notes. Weekly updates live in one YAML file, not a pile of fake dates.</p>
       <p style="margin: 16px 0 0;"><span class="read-btn">Enter the tree →</span></p>
     </div>
-    <div class="mini-tree" aria-hidden="true">
-      <span class="p">PHYS</span>
-      <span class="m">MIND</span>
-      <span class="s">SOUL</span>
-      <span class="c">Inner Self</span>
-    </div>
+    <svg class="mini-tree" viewBox="0 0 220 220" aria-hidden="true">
+      <line class="mini-edge" x1="110" y1="88" x2="110" y2="67"></line>
+      <line class="mini-edge" x1="92" y1="120" x2="73" y2="131"></line>
+      <line class="mini-edge" x1="128" y1="120" x2="147" y2="131"></line>
+      <line class="mini-edge" x1="104" y1="38" x2="99" y2="30"></line>
+      <line class="mini-edge" x1="116" y1="38" x2="121" y2="30"></line>
+      <line class="mini-edge" x1="50" y1="148" x2="45" y2="158"></line>
+      <line class="mini-edge" x1="45" y1="140" x2="36" y2="141"></line>
+      <line class="mini-edge" x1="172" y1="146" x2="181" y2="151"></line>
+      <circle class="mini-skill" cx="96" cy="23" r="8"></circle>
+      <circle class="mini-skill" cx="124" cy="23" r="8"></circle>
+      <circle class="mini-skill" cx="41" cy="165" r="8"></circle>
+      <circle class="mini-skill" cx="28" cy="142" r="8"></circle>
+      <circle class="mini-skill" cx="188" cy="155" r="8"></circle>
+      <circle class="mini-mind" cx="110" cy="52" r="15"></circle>
+      <circle class="mini-phys" cx="60" cy="139" r="15"></circle>
+      <circle class="mini-soul" cx="160" cy="139" r="15"></circle>
+      <circle class="mini-inner" cx="110" cy="110" r="22"></circle>
+      <text x="110" y="107" font-size="8">Inner</text>
+      <text x="110" y="117" font-size="8">Self</text>
+      <text x="110" y="55" font-size="8">MIND</text>
+      <text x="60" y="142" font-size="8">PHYS</text>
+      <text x="160" y="142" font-size="8">SOUL</text>
+    </svg>
   </a>
 </section>

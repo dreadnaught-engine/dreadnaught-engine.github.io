@@ -1,15 +1,13 @@
 ---
 layout: post
-title: "Devlog #0 - Opening the workshop"
+title: "Devlog #0 - The Dreadnaught Engine Architecture"
 author: "JACK"
+status: release
 date: 2026-06-23
-tags: [workshop, design-lock]
+version: 0.0.0
+tags: [Memory, ECS, Networking, Physics, Graphics, AI, Tools, Audio, UI, Core]
 ---
+# Major Decisions & Tech Stack
+We are building the Dreadnaught Engine, a high-performance, custom AAA-tier game engine in C++23. It is designed to power heavily systemic, large-scale, and procedurally generated sandbox multiplayer games.
 
-This is the first public page of the Dreadnaught workshop journal.
-
-I am building a custom game engine as a hobby, and I wanted a place to keep the work honest. At the time this page went up, I was still in design, not implementation. That is still the right order: think first, then write code.
-
-The public version of this journal stays high-level on purpose. Craft, learning, and studio discipline belong here. Unannounced game details do not.
-
-- JACK
+This post is just a placeholder for me so I can reference it, tags and all. 

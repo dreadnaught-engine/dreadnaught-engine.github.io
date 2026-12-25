@@ -285,28 +285,38 @@ a { color: var(--teal); }
 }
 
 .mini-tree {
-  min-height: 140px;
+  display: block;
+  width: 100%;
+  min-height: 180px;
   border-radius: 16px;
   background:
     radial-gradient(circle at 50% 50%, rgba(244, 230, 200, 0.16), transparent 28%),
     rgba(7, 11, 22, 0.5);
-  position: relative;
 }
 
-.mini-tree span {
-  position: absolute;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
+.mini-tree .mini-edge {
+  stroke: rgba(244, 230, 200, 0.38);
+  stroke-width: 2;
+}
+
+.mini-tree circle {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5;
+}
+
+.mini-tree text {
+  fill: #fff6e4;
+  font-family: "Nunito", sans-serif;
   font-weight: 800;
-  background: rgba(8, 12, 24, 0.8);
-  border: 1px solid var(--line);
+  text-anchor: middle;
+  pointer-events: none;
 }
 
-.mini-tree .c { left: 50%; top: 46%; transform: translate(-50%, -50%); color: var(--paper); }
-.mini-tree .p { left: 12%; top: 22%; color: var(--peach); }
-.mini-tree .m { left: 50%; top: 10%; transform: translateX(-50%); color: var(--sky); }
-.mini-tree .s { right: 12%; top: 22%; color: var(--lilac); }
+.mini-tree .mini-inner { fill: #2a2418; }
+.mini-tree .mini-phys { fill: #5a341c; }
+.mini-tree .mini-mind { fill: #16384a; }
+.mini-tree .mini-soul { fill: #3d2450; }
+.mini-tree .mini-skill { fill: #1a2238; }
 
 .page-intro {
   color: var(--paper);
@@ -368,35 +378,61 @@ a { color: var(--teal); }
 
 .tree-edge {
   fill: none;
-  stroke: rgba(244, 230, 200, 0.28);
-  stroke-width: 2;
+  stroke: rgba(244, 230, 200, 0.42);
+  stroke-width: 2.4;
+  stroke-linecap: round;
 }
 
 .tree-node {
   cursor: pointer;
+  outline: none;
 }
 
-.tree-node circle {
-  stroke: rgba(255, 255, 255, 0.35);
-  stroke-width: 2;
-  transition: transform 0.15s ease, stroke 0.15s ease;
+.tree-node .node-core {
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 2.2;
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
 }
 
-.tree-node:hover circle,
-.tree-node:focus circle,
-.tree-node.is-active circle {
+.tree-node .node-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: stroke 0.15s ease;
+}
+
+.tree-node-inner .node-core { stroke: rgba(244, 230, 200, 0.7); }
+.tree-node-branch .node-core { stroke: rgba(255, 255, 255, 0.5); }
+
+.tree-node:hover .node-core,
+.tree-node:focus .node-core,
+.tree-node.is-active .node-core {
   stroke: #fff6e4;
   stroke-width: 3;
+}
+
+.tree-node:hover .node-ring,
+.tree-node:focus .node-ring,
+.tree-node.is-active .node-ring {
+  stroke: #f0a36b;
+}
+
+.tree-node.is-active .node-ring {
+  stroke: #5ee0d0;
+  stroke-width: 3.5;
 }
 
 .tree-node text {
   fill: #fff6e4;
   font-family: "Nunito", sans-serif;
-  font-size: 18px;
   font-weight: 800;
   pointer-events: none;
   text-anchor: middle;
 }
+
+.tree-node .node-label-inner { font-size: 18px; }
+.tree-node .node-label-branch { font-size: 16px; letter-spacing: 0.06em; }
+.tree-node .node-label-skill { font-size: 11px; }
 
 .node-chips {
   display: none;
@@ -525,5 +561,4 @@ a { color: var(--teal); }
   .read-btn { width: 100%; }
   .node-chips { display: flex; }
   .stat-tree { min-height: 280px; }
-  .tree-node text { font-size: 22px; }
 }
