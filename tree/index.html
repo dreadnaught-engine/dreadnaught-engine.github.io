@@ -47,13 +47,24 @@ permalink: /tree/
       <summary><strong>{{ branch.name }}</strong> — {{ branch.summary }}</summary>
       <ul>
         {% for skill in branch.skills %}
-          <li><strong>{{ skill.name }}</strong>: {{ skill.reps }} {{ skill.unit }}. {{ skill.notes }}</li>
+          <li>
+            <strong>{{ skill.name }}</strong>: {{ skill.reps }} {{ skill.unit }}. {{ skill.notes }}
+            {% if skill.id == "drawing" %}
+              <a href="{{ '/tree/drawing/' | relative_url }}">Open Sketchbook →</a>
+            {% endif %}
+          </li>
         {% endfor %}
       </ul>
     </details>
   {% endfor %}
 </section>
 
+{% assign sketchbook = site.data.sketchbook_drawing %}
+{% assign sketch_entries = sketchbook.entries %}
+{% assign latest_sketch = sketch_entries | last %}
+{% assign sketch_count = sketch_entries | size %}
+{% capture sketch_count_label %}{{ sketch_count }} studies{% endcapture %}
+{% capture latest_sketch_title %}Day {{ latest_sketch.day }} — {{ latest_sketch.title }}{% endcapture %}
 <script type="application/json" id="skills-data">
 {
   "nodes": {
@@ -78,7 +89,17 @@ permalink: /tree/
       "kicker": {{ branch.name | jsonify }},
       "reps": {{ skill.reps | jsonify }},
       "unit": {{ skill.unit | jsonify }},
-      "notes": {{ skill.notes | jsonify }}
+      "notes": {{ skill.notes | jsonify }}{% if skill.id == "drawing" and latest_sketch %},
+      "sketchbook": {
+        "href": {{ '/tree/drawing/' | relative_url | jsonify }},
+        "count": {{ sketch_count | jsonify }},
+        "countLabel": {{ sketch_count_label | jsonify }},
+        "latestTitle": {{ latest_sketch_title | jsonify }},
+        "latestImage": {{ latest_sketch.image | jsonify }},
+        "latestAlt": {{ latest_sketch_title | jsonify }},
+        "width": {{ sketchbook.width | default: 1131 | jsonify }},
+        "height": {{ sketchbook.height | default: 1600 | jsonify }}
+      }{% endif %}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}{% unless forloop.last %},{% endunless %}
     {% endfor %}

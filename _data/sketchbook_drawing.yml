@@ -1,0 +1,41 @@
+# Drawing Sketchbook. Append a new entry at the bottom to add a study.
+# Keep image URLs public, dates quoted, and ids stable.
+
+title: Drawing Sketchbook
+intro: Learning to draw from zero, one honest study at a time.
+href: /tree/drawing/
+width: 1131
+height: 1600
+
+entries:
+  - id: day-1-first-drawing
+    day: 1
+    title: First Drawing
+    date: "2026-12-21"
+    image: https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/drawing/2026-12-21-01-first-photo.webp
+    x_post: https://x.com/JACKONTMON/status/2135270059547271458
+    note: First test doodle on the refurbished tablet — starting drawing from zero with Proko lessons and PROKOIT.
+
+  - id: day-2-pear-attempt-1
+    day: 2
+    title: Pear Study (Attempt 1)
+    date: "2026-12-22"
+    image: https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/drawing/2026-12-22-02-pear-attempt-1.webp
+    x_post: https://x.com/JACKONTMON/status/2135584538856145005
+    note: First pear attempt — went off-assignment before locking in the study rules.
+
+  - id: day-2-pear-attempt-2
+    day: 2
+    title: Pear Study (Attempt 2)
+    date: "2026-12-22"
+    image: https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/drawing/2026-12-22-03-pear-attempt-2.webp
+    x_post: https://x.com/JACKONTMON/status/2135584538856145005
+    note: Second pear attempt — rough early faceted value/form pass.
+
+  - id: day-3-pear-final
+    day: 3
+    title: Pear Study (Final Pass)
+    date: "2026-12-23"
+    image: https://pub-50eb76bcd4484969afeaf78cc81a1db9.r2.dev/drawing/2026-12-23-04-pear-final.webp
+    x_post: https://x.com/JACKONTMON/status/2135961764278026637
+    note: Grayscale pear value study — first passing grade from PROKOIT.

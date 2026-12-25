@@ -1,0 +1,71 @@
+---
+layout: default
+title: Drawing Sketchbook
+permalink: /tree/drawing/
+description: A public sketchbook tracking learning to draw from zero.
+---
+
+{% assign sketchbook = site.data.sketchbook_drawing %}
+{% assign sketches = sketchbook.entries %}
+{% assign sketch_w = sketchbook.width | default: 1131 %}
+{% assign sketch_h = sketchbook.height | default: 1600 %}
+
+<p class="crumb">
+  <a href="{{ '/tree/' | relative_url }}">← Stat Tree</a>
+</p>
+
+<section class="hero-card">
+  <h1 class="page-title">Drawing Sketchbook</h1>
+  <p class="lede">{{ sketchbook.intro | default: "Learning to draw from zero, one honest study at a time." }}</p>
+</section>
+
+<section class="section">
+  <div class="sketch-grid">
+    {% for entry in sketches %}
+      <article class="sketch-card" id="{{ entry.id }}">
+        <button
+          type="button"
+          class="sketch-open"
+          data-full="{{ entry.image }}"
+          data-alt="Day {{ entry.day }} — {{ entry.title }}"
+          data-caption="Day {{ entry.day }} — {{ entry.title }}. {{ entry.note }}"
+          aria-label="Enlarge Day {{ entry.day }} — {{ entry.title }}"
+        >
+          <span class="sketch-frame">
+            <img
+              src="{{ entry.image }}"
+              alt="Day {{ entry.day }} — {{ entry.title }}"
+              width="{{ sketch_w }}"
+              height="{{ sketch_h }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+        </button>
+        <div class="sketch-copy">
+          <div class="sketch-meta">
+            <span class="badge">{{ entry.date | date: "%b %d, %Y" }}</span>
+            <span class="meta">Day {{ entry.day }}</span>
+          </div>
+          <h2>Day {{ entry.day }} — {{ entry.title }}</h2>
+          <p>{{ entry.note }}</p>
+          {% if entry.x_post %}
+            <a class="sketch-x" href="{{ entry.x_post }}" rel="noopener noreferrer" target="_blank">Original X post →</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<dialog class="sketch-lightbox" id="sketch-lightbox" aria-labelledby="sketch-lightbox-caption">
+  <form method="dialog" class="sketch-lightbox-bar">
+    <p id="sketch-lightbox-caption" class="sketch-lightbox-caption"></p>
+    <button type="submit" class="sketch-lightbox-close" aria-label="Close enlarged drawing">Close</button>
+  </form>
+  <div class="sketch-lightbox-stage">
+    <img id="sketch-lightbox-image" alt="">
+  </div>
+</dialog>
+
+<script src="{{ '/assets/js/sketchbook.js' | relative_url }}"></script>
